@@ -7,8 +7,8 @@
 //===----------------------------------------------------------------------===//
 // Small `mlir!` functions for the operations that a kernel of Vx v0.0.5 cannot write: a sum, a
 // largest value or a value across the 32 lanes of a SIMD group, a load of 4 halves in 8 bytes, and
-// the logarithm. The kernels of Qwen3.6 (#89) use them. They are the same as the functions of
-// src/attention.vx in vx-lang/qwen-vx#87, under other names; one copy should go when both merge.
+// the logarithm. The kernels of Qwen3.6 (#89) and the attention kernels of src/attention.vx and
+// src/round.vx use them.
 import core::num;
 
 /// The sum of `x` over the 32 lanes of a SIMD group. Each lane gets the sum.
