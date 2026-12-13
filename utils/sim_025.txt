@@ -1,0 +1,65 @@
+Experts in a layer for n positions in a row, measured against independent picks:
+  n=1:   8.0 measured,   8.0 independent
+  n=2:  13.0 measured,  15.5 independent
+  n=3:  17.3 measured,  22.5 independent
+  n=4:  20.9 measured,  29.1 independent
+  n=6:  27.0 measured,  41.1 independent
+  n=8:  31.9 measured,  51.6 independent
+
+Tokens per second against plain decoding (extra 0.25 ms for each extra position):
+policy                        complete            edit         explain           write             all
+                            short   8k      short   8k      short   8k      short   8k      short   8k
+k=1, match>=1             0.97    1.04    1.48    1.61    1.09    1.16    1.04    1.10    1.15    1.22
+k=1, match>=2             1.02    1.05    1.48    1.61    1.13    1.17    1.04    1.07    1.17    1.22
+k=1, match>=3             1.04    1.06    1.48    1.61    1.13    1.16    1.05    1.07    1.17    1.21
+k=1, match>=4             1.03    1.04    1.48    1.60    1.11    1.14    1.03    1.04    1.16    1.19
+k=2, match>=1             0.89    0.98    1.82    2.06    1.07    1.18    0.99    1.08    1.16    1.28
+k=2, match>=2             1.00    1.04    1.83    2.07    1.16    1.22    1.03    1.08    1.22    1.31
+k=2, match>=3             1.04    1.06    1.82    2.06    1.17    1.22    1.05    1.08    1.24    1.30
+k=2, match>=4             1.05    1.06    1.81    2.05    1.16    1.19    1.04    1.05    1.23    1.28
+k=3, match>=1             0.81    0.92    2.10    2.45    1.03    1.15    0.93    1.04    1.13    1.27
+k=3, match>=2             0.96    1.02    2.10    2.44    1.16    1.24    1.00    1.07    1.24    1.34
+k=3, match>=3             1.04    1.07    2.09    2.44    1.19    1.24    1.05    1.08    1.28    1.35
+k=3, match>=4             1.05    1.06    2.10    2.44    1.18    1.22    1.03    1.05    1.27    1.33
+k=4, match>=1             0.76    0.87    2.34    2.79    0.99    1.13    0.87    0.99    1.09    1.25
+k=4, match>=2             0.94    1.01    2.35    2.79    1.16    1.25    0.98    1.05    1.24    1.36
+k=4, match>=3             1.04    1.07    2.33    2.77    1.20    1.26    1.03    1.07    1.30    1.38
+k=4, match>=4             1.06    1.07    2.33    2.76    1.19    1.24    1.03    1.05    1.30    1.36
+k=6, match>=1             0.67    0.79    2.74    3.34    0.92    1.07    0.78    0.91    1.02    1.20
+k=6, match>=2             0.90    0.98    2.78    3.38    1.14    1.24    0.92    1.01    1.23    1.36
+k=6, match>=3             1.02    1.06    2.76    3.35    1.21    1.27    1.01    1.06    1.32    1.41
+k=6, match>=4             1.04    1.07    2.73    3.32    1.21    1.26    1.02    1.04    1.33    1.40
+k=8, match>=1             0.61    0.73    3.09    3.84    0.86    1.02    0.71    0.85    0.96    1.15
+k=8, match>=2             0.86    0.95    3.10    3.83    1.12    1.23    0.88    0.97    1.21    1.35
+k=8, match>=3             1.00    1.05    3.10    3.82    1.22    1.29    0.99    1.04    1.33    1.43
+k=8, match>=4             1.03    1.06    3.07    3.79    1.21    1.27    1.00    1.04    1.34    1.42
+k by match length         1.00    1.06    3.10    3.83    1.22    1.30    1.04    1.09    1.36    1.46
+k by match, no 1-2        1.04    1.06    3.07    3.78    1.24    1.30    1.05    1.08    1.38    1.46
+
+Best policy for each kind at a short context:
+  complete: 1.06 with k=4, match>=4
+  edit: 3.10 with k by match length
+  explain: 1.24 with k by match, no 1-2
+  write: 1.05 with k by match, no 1-2
+  all: 1.38 with k by match, no 1-2
+
+Tokens a round made, with 'k by match length':
+  complete1: 135 tokens in 89 rounds, mean 1.52, rounds of 4 or more 7%
+  complete2: 445 tokens in 396 rounds, mean 1.12, rounds of 4 or more 1%
+  complete3: 14 tokens in 12 rounds, mean 1.17, rounds of 4 or more 0%
+  edit1: 511 tokens in 74 rounds, mean 6.91, rounds of 4 or more 74%
+  edit2: 511 tokens in 59 rounds, mean 8.66, rounds of 4 or more 97%
+  edit3: 511 tokens in 61 rounds, mean 8.38, rounds of 4 or more 93%
+  explain1: 511 tokens in 383 rounds, mean 1.33, rounds of 4 or more 4%
+  explain2: 511 tokens in 287 rounds, mean 1.78, rounds of 4 or more 9%
+  explain3: 511 tokens in 348 rounds, mean 1.47, rounds of 4 or more 5%
+  write1: 511 tokens in 429 rounds, mean 1.19, rounds of 4 or more 1%
+  write2: 511 tokens in 386 rounds, mean 1.32, rounds of 4 or more 3%
+  write3: 511 tokens in 424 rounds, mean 1.21, rounds of 4 or more 1%
+
+Each generated token: a copy draft (match of 2 or more) predicts it, or it is only spaces and closing punctuation, or neither:
+  complete: copy 19%, syntax 25%, neither 56%
+  edit: copy 98%, syntax 0%, neither 1%
+  explain: copy 39%, syntax 13%, neither 49%
+  write: copy 22%, syntax 25%, neither 53%
+  all: copy 49%, syntax 14%, neither 37%

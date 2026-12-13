@@ -1,0 +1,85 @@
+system
+You are a helpful assistant.
+user
+Write a C function `int parse_csv_line(const char *line, char **fields, int max_fields)` that handles quoted fields and doubled quotes inside them. Add a main() that tests it.
+assistant
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+
+int parse_csv_line(const char *line, char **fields, int max_fields) {
+    if (!line || !fields || max_fields <= 0) {
+        return -1;
+    }
+    
+    int field_count = 0;
+    int i = 0;
+    
+    // Skip leading whitespace
+    while (isspace(line[i])) {
+        i++;
+    }
+    
+    while (line[i] != '\0' && field_count < max_fields) {
+        char *field_start = NULL;
+        char *field_end = NULL;
+        int in_quotes = 0;
+        int field_len = 0;
+        
+        // Skip leading whitespace
+        while (isspace(line[i])) {
+            i++;
+        }
+        
+        // Check if field starts with quote
+        if (line[i] == '"') {
+            in_quotes = 1;
+            i++; // Skip the opening quote
+            field_start = (char *)&line[i];
+            
+            // Find the end of quoted field
+            while (line[i] != '\0') {
+                if (line[i] == '"') {
+                    // Check if it's a doubled quote
+                    if (line[i + 1] == '"') {
+                        i += 2; // Skip both quotes
+                        field_len += 2;
+                        continue;
+                    } else {
+                        // This is the closing quote
+                        field_end = (char *)&line[i];
+                        i++; // Skip the closing quote
+                        break;
+                    }
+                } else {
+                    i++;
+                    field_len++;
+                }
+            }
+        } else {
+            // Unquoted field
+            field_start = (char *)&line[i];
+            field_len = 0;
+            
+            // Find end of unquoted field
+            while (line[i] != '\0' && line[i] != ',') {
+                if (line[i] == '"') {
+                    // If we encounter a quote in an unquoted field, it's an error
+                    // But we'll treat it as part of the field for simplicity
+                    i++;
+                    field_len++;
+                } else {
+                    i++;
+                    field_len++;
+                }
+            }
+            field_end = (char *)&line[i];
+        }
+        
+        // Allocate memory for the field and copy it
+        fields[field_count] = (char *)malloc(field_len + 1);
+        if (!fields[field_count]) {
+            //
+

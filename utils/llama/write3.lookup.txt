@@ -1,0 +1,92 @@
+
+
+<|im_start|>system
+You are a helpful assistant.<|im_end|>
+<|im_start|>user
+Write a Rust struct RingBuffer<T> with new, push, pop, len, is_empty and an iterator. Add unit tests.<|im_end|>
+<|im_start|>assistant
+```rust
+use std::iter::FromIterator;
+
+#[derive(Debug, Clone)]
+pub struct RingBuffer<T> {
+    buffer: Vec<Option<T>>,
+    capacity: usize,
+    read_index: usize,
+    write_index: usize,
+    size: usize,
+}
+
+impl<T> RingBuffer<T> {
+    /// Creates a new RingBuffer with the specified capacity
+    pub fn new(capacity: usize) -> Self {
+        let mut buffer = Vec::with_capacity(capacity);
+        // Initialize with None values
+        for _ in 0..capacity {
+            buffer.push(None);
+        }
+        
+        RingBuffer {
+            buffer,
+            capacity,
+            read_index: 0,
+            write_index: 0,
+            size: 0,
+        }
+    }
+
+    /// Pushes an element to the ring buffer
+    /// Returns true if the element was successfully added
+    pub fn push(&mut self, item: T) -> bool {
+        if self.size == self.capacity {
+            return false; // Buffer is full
+        }
+
+        self.buffer[self.write_index] = Some(item);
+        self.write_index = (self.write_index + 1) % self.capacity;
+        self.size += 1;
+        true
+    }
+
+    /// Pops an element from the ring buffer
+    /// Returns Some(item) if successful, None if empty
+    pub fn pop(&mut self) -> Option<T> {
+        if self.size == 0 {
+            return None;
+        }
+
+        let item = self.buffer[self.read_index].take().unwrap();
+        self.read_index = (self.read_index + 1) % self.capacity;
+        self.size -= 1;
+        Some(item)
+    }
+
+    /// Returns the number of elements in the buffer
+    pub fn len(&self) -> usize {
+        self.size
+    }
+
+    /// Returns true if the buffer is empty
+    pub fn is_empty(&self) -> bool {
+        self.size == 0
+    }
+
+    /// Returns the capacity of the buffer
+    pub fn capacity(&self) -> usize {
+        self.capacity
+    }
+}
+
+impl<T> RingBuffer<T> {
+    /// Returns an iterator over the elements in the buffer
+    /// The iterator will return elements in the order they were inserted
+    pub fn iter(&self) -> RingBufferIter<'_, T> {
+        RingBufferIter {
+            buffer: &self.buffer,
+            read_index: self.read_index,
+            size: self.size,
+            capacity: self.capacity,
+           
+
+
+

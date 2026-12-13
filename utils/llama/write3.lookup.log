@@ -1,0 +1,24 @@
+0.00.255.693 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.978.116 I cmn          init: llama threadpool init, n_threads = 4
+0.24.368.140 I encoded   46 tokens in    0.426 seconds, speed: 1311.535 t/s
+0.24.368.140 I decoded  513 tokens in   22.912 seconds, speed:   22.390 t/s
+0.24.368.140 I 
+0.24.368.141 I n_draft      = 8
+0.24.368.141 I n_predict    = 513
+0.24.368.141 I n_drafted    = 760
+0.24.368.141 I t_draft_flat = 0.02 ms
+0.24.368.142 I t_draft      = 1.14 ms, 1.50 us per token, 665499.12 tokens per second
+0.24.368.142 I n_accept     = 103
+0.24.368.142 I accept       = 13.553%
+0.24.368.142 I 
+target:
+
+0.24.368.143 I common_perf_print:    sampling time =      76.28 ms
+0.24.368.144 I common_perf_print:    samplers time =      41.82 ms /   513 tokens
+0.24.368.145 I common_perf_print:        load time =     795.68 ms
+0.24.368.147 I common_perf_print: prompt eval time =   14278.83 ms /   911 tokens (   15.67 ms per token,    63.80 tokens per second)
+0.24.368.147 I common_perf_print:        eval time =    8848.29 ms /   304 runs   (   29.11 ms per token,    34.36 tokens per second)
+0.24.368.149 I common_perf_print:       total time =   23339.14 ms /  1215 tokens
+0.24.368.151 I common_perf_print: unaccounted time =     135.75 ms /   0.6 %      (total - sampling - prompt eval - eval) / (total)
+0.24.368.151 I common_perf_print:    graphs reused =        258
+0.24.368.151 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
